@@ -1,4 +1,3 @@
-tradingview-screener
 yfinance
 pandas
 requests
