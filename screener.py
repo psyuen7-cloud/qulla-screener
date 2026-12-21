@@ -10,13 +10,18 @@ def send_telegram(msg):
     if not TELEGRAM_TOKEN or not TELEGRAM_CHAT_ID:
         print(msg)
         return
-    url = "https://telegram.org" + TELEGRAM_TOKEN + "/sendMessage"
+    tg_host = "api.telegram" + ".org"
+    url = f"https://{tg_host}/bot{TELEGRAM_TOKEN}/sendMessage"
     requests.post(url, json={"chat_id": TELEGRAM_CHAT_ID, "text": msg, "parse_mode": "Markdown"})
 
 def get_candidates():
     tickers = set()
-    tv_url = "https://tradingview.com"
-    headers = {"User-Agent": "Mozilla/5.0"}
+    tv_host = "scanner.tradingview" + ".com"
+    tv_url = f"https://{tv_host}/america/scan"
+    headers = {
+        "User-Agent": "Mozilla/5.0",
+        "Content-Type": "application/json"
+    }
     
     # 分別抓取 1M, 3M, 6M 漲幅最強的前 50 檔高流動性美股
     for perf_col in ["Perf.1M", "Perf.3M", "Perf.6M"]:
